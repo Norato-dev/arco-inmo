@@ -1,33 +1,124 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Arco Inmobiliaria
 
-## Getting Started
+Landing page demo para una inmobiliaria boutique en Bogotá. Proyecto desarrollado por [Klyro Web Studio](https://klyroweb.co) como plantilla de referencia para clientes del sector inmobiliario.
 
-First, run the development server:
+> **Nota:** Los datos de propiedades son ficticios. Este proyecto es una demo.
+
+---
+
+## Stack
+
+| Tecnología | Versión |
+|---|---|
+| [Next.js](https://nextjs.org/) | 16 (App Router) |
+| [React](https://react.dev/) | 19 |
+| [TypeScript](https://www.typescriptlang.org/) | 5 |
+| [Tailwind CSS](https://tailwindcss.com/) | 4 |
+| [Mapbox GL JS](https://docs.mapbox.com/mapbox-gl-js/) | 3 |
+
+---
+
+## Secciones
+
+- **Hero** — propiedad destacada con buscador por tipo y zona
+- **Catálogo** — grid de propiedades con filtros de tipo y zona
+- **Mapa interactivo** — pines por propiedad con popup de precio usando Mapbox GL
+- **Calculadora de crédito** — simulador de cuota mensual con tasa y plazo configurables
+- **¿Por qué Arco?** — sección de propuesta de valor
+- **Detalle de propiedad** — página dinámica por `id` con galería, características y botón de WhatsApp
+
+---
+
+## Estructura
+
+```
+src/
+├── app/
+│   ├── page.tsx                  # Home (landing)
+│   └── propiedad/[id]/page.tsx   # Detalle de propiedad
+├── components/
+│   ├── Hero.tsx
+│   ├── Catalogo.tsx
+│   ├── MapaSection.tsx
+│   ├── Calculadora.tsx
+│   ├── PorQueArco.tsx
+│   ├── PropiedadCard.tsx
+│   ├── Navbar.tsx
+│   ├── Footer.tsx
+│   └── DemoBanner.tsx
+└── data/
+    └── propiedades.ts            # Datos y tipo Propiedad
+```
+
+---
+
+## Configuración
+
+### 1. Variables de entorno
+
+Crea un archivo `.env.local` en la raíz del proyecto:
+
+```env
+NEXT_PUBLIC_MAPBOX_TOKEN=pk.xxxxxxxxxxxxxxxxxxxxxxxx
+```
+
+Obtén tu token en [account.mapbox.com](https://account.mapbox.com/).
+
+### 2. Instalar dependencias
+
+```bash
+npm install
+```
+
+### 3. Correr en desarrollo
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 4. Build de producción
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Agregar propiedades
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Edita [`src/data/propiedades.ts`](src/data/propiedades.ts). Cada propiedad sigue el tipo `Propiedad`:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```ts
+{
+  id: string;               // slug único, usado en la URL
+  tipo: "Apartamento" | "Casa" | "Oficina" | "Local";
+  titulo: string;
+  zona: string;
+  direccion: string;
+  precio: number;           // en pesos colombianos
+  area: number;             // m²
+  habitaciones?: number;
+  banos?: number;
+  parqueaderos?: number;
+  imagen: string;           // ruta en /public
+  galeria: string[];
+  descripcion: string;
+  caracteristicas: string[];
+  coordenadas: [lng, lat];  // para el mapa
+  destacada?: boolean;      // aparece en el Hero
+}
+```
+
+Las imágenes van en `public/propiedades/`.
+
+---
+
+## Licencia
+
+Proyecto privado — © Klyro Web Studio. No redistribuir sin autorización.
 
 ## Deploy on Vercel
 
